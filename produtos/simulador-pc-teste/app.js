@@ -333,8 +333,8 @@ async function start3D() {
   const saved = +localStorage.getItem('ifx_sim_tier'); if (!isNaN(saved) && localStorage.getItem('ifx_sim_tier') !== null) startTier = Math.max(startTier, saved);
   const qp = { ultra: 0, alta: 1, media: 2, leve: 3 }[params.get('q')]; if (qp != null) startTier = qp;
   try {
-    const t = performance.now(); const mod = await import('./scene3d.js?v=2'); timings.import3d = Math.round(performance.now() - t);
-    scene = mod.createScene($('#scene'), { mobile, startTier: Math.min(3, startTier), onFallback: r => to2D(r), onTier: (n) => { $('#quality').innerHTML = `Gráficos: <b>${n}</b> · ajuste automático`; } });
+    const t = performance.now(); const mod = await import('./scene3d.js?v=3'); timings.import3d = Math.round(performance.now() - t);
+    scene = mod.createScene($('#scene'), { mobile, startTier: Math.min(3, startTier), adaptive: !params.has('fixo'), onFallback: r => to2D(r), onTier: (n) => { $('#quality').innerHTML = `Gráficos: <b>${n}</b> · ajuste automático`; } });
     timings.scene = Math.round(performance.now() - timings.t0);
     mode = '3d'; $('#app').classList.remove('is-loading'); $('#app').classList.add('is-3d');
     SLOTS.forEach(s => pushScene(s.k)); scene.setPart('gabinete', sceneInfo('gabinete', item('gabinete')));
