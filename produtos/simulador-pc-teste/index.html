@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monte seu PC Gamer | INFOLUX (versão de teste)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="Simulador de montagem de PC Gamer da INFOLUX com produtos e preços reais da loja.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Rajdhani:wght@600;700&display=swap">
+<link rel="stylesheet" href="sim.css?v=1">
+<link rel="modulepreload" href="app.js?v=1">
+</head>
+<body>
+<div id="app" class="is-loading">
+  <header class="topbar">
+    <a class="brand" href="../index.html" title="Voltar para a loja INFOLUX"><span class="b-logo">INFOLUX</span><span class="b-sub">Monte seu PC Gamer</span></a>
+    <span class="test-flag" title="Página de teste, ainda não publicada na loja">VERSÃO DE TESTE</span>
+    <nav class="stages" role="tablist" aria-label="Etapas">
+      <button role="tab" data-stage="interno" aria-selected="true"><b>1</b> Peças internas</button>
+      <button role="tab" data-stage="setup" aria-selected="false"><b>2</b> Setup / Periféricos</button>
+    </nav>
+    <div class="presets" aria-label="Montagens prontas">
+      <span>Montagens prontas:</span>
+      <button data-preset="entrada">Entrada</button>
+      <button data-preset="intermediario">Intermediário</button>
+      <button data-preset="ultra">Ultra</button>
+      <button data-preset="limpar" class="ghost">Limpar</button>
+    </div>
+  </header>
+
+  <section class="stage-wrap" aria-label="Garagem">
+    <div id="scene" class="scene"></div>
+    <div id="fallback2d" class="fallback2d" aria-hidden="true"></div>
+    <div class="scene-hud">
+      <div class="quality" id="quality" title="Qualidade gráfica ajustada automaticamente para não travar">Gráficos: <b>carregando…</b></div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </section>
+
+  <aside class="slots" aria-label="Peças">
+    <ol id="slotList"></ol>
+  </aside>
+
+  <section class="picker" aria-label="Escolha da peça">
+    <div class="picker-head">
+      <div><small id="pickStage">Etapa 1</small><h2 id="pickTitle">Processador</h2></div>
+      <label class="onlyprice"><input type="checkbox" id="onlyPrice"> Só com preço</label>
+    </div>
+    <input type="search" id="pickSearch" placeholder="Buscar nesta categoria…" aria-label="Buscar nesta categoria">
+    <div id="pickHint" class="pick-hint"></div>
+    <ul id="pickList" class="pick-list"></ul>
+  </section>
+
+  <section class="perf" aria-label="Desempenho estimado">
+    <h3>Desempenho <small>(estimativa)</small></h3>
+    <div class="bar" data-k="jogos"><span>Jogos</span><i><em></em></i><b>0</b></div>
+    <div class="bar" data-k="velocidade"><span>Velocidade</span><i><em></em></i><b>0</b></div>
+    <div class="bar watts" data-k="consumo"><span>Consumo</span><i><em></em></i><b>0 W</b></div>
+    <div class="psu-note" id="psuNote"></div>
+    <details class="fps" open><summary>FPS estimado em 1080p</summary><ul id="fpsList"></ul>
+      <p class="disclaimer">Faixas estimadas pela INFOLUX com base na placa de vídeo, na plataforma e na memória. Não é garantia; varia com o processador, os drivers e as configurações do jogo.</p></details>
+  </section>
+
+  <footer class="summary">
+    <div class="compat" id="compat" aria-live="polite"></div>
+    <div class="total"><small>Total (itens com preço)</small><strong id="total">R$ 0,00</strong><small id="consultCount"></small></div>
+    <div class="actions">
+      <button class="btn ghost" id="btnShare" type="button">Compartilhar</button>
+      <button class="btn ghost" id="btnCart" type="button">Adicionar ao carrinho</button>
+      <button class="btn primary" id="btnWa" type="button">Enviar no WhatsApp</button>
+    </div>
+  </footer>
+</div>
+<noscript><p style="color:#fff;padding:20px">Ative o JavaScript para usar o simulador, ou fale com a INFOLUX no WhatsApp (66) 99207-0127.</p></noscript>
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>
