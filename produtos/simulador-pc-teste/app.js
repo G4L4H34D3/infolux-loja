@@ -38,7 +38,7 @@ const timings = { t0: performance.now() };
 // ---------- dados ----------
 async function loadCatalog() {
   const [cat, prices] = await Promise.all([
-    fetch('data/catalogo.json?v=1', { cache: 'no-cache' }).then(r => r.json()),
+    fetch('data/catalogo.json?v=2', { cache: 'no-cache' }).then(r => r.json()),
     fetch(STORE + 'data/prices.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null),
   ]);
   catalogMeta = { gerado_em: cat.gerado_em, precosAoVivo: !!prices };
@@ -318,7 +318,8 @@ function build2D() { $('#fallback2d').innerHTML = `<svg class="f2d" viewBox="0 0
 function update2D() { document.querySelectorAll('.f2d .p').forEach(g => { const k = g.dataset.p; const on = k === 'gabinete' || !!item(k) || (k === 'cpu' && (cpuAsk || item('placa_mae'))) || ((k === 'teclado' || k === 'mouse') && item('combo')); g.classList.toggle('on', on); }); }
 
 function to2D(reason) {
-  if (scene) { try { scene.dispose(); } catch {} scene = null; }
+  if (scene) { try { timings.fpsLog = scene.stats().fpsLog; scene.dispose(); } catch {} scene = null; }
+  timings.fallback = reason;
   mode = '2d'; $('#app').classList.remove('is-3d', 'is-loading'); $('#app').classList.add('is-2d');
   $('#quality').innerHTML = 'Gráficos: <b>modo leve 2D</b>'; if (reason === 'fps') toast('Ativamos o modo leve para o simulador não travar no seu aparelho.');
 }
@@ -332,7 +333,7 @@ async function start3D() {
   const saved = +localStorage.getItem('ifx_sim_tier'); if (!isNaN(saved) && localStorage.getItem('ifx_sim_tier') !== null) startTier = Math.max(startTier, saved);
   const qp = { ultra: 0, alta: 1, media: 2, leve: 3 }[params.get('q')]; if (qp != null) startTier = qp;
   try {
-    const t = performance.now(); const mod = await import('./scene3d.js?v=1'); timings.import3d = Math.round(performance.now() - t);
+    const t = performance.now(); const mod = await import('./scene3d.js?v=2'); timings.import3d = Math.round(performance.now() - t);
     scene = mod.createScene($('#scene'), { mobile, startTier: Math.min(3, startTier), onFallback: r => to2D(r), onTier: (n) => { $('#quality').innerHTML = `Gráficos: <b>${n}</b> · ajuste automático`; } });
     timings.scene = Math.round(performance.now() - timings.t0);
     mode = '3d'; $('#app').classList.remove('is-loading'); $('#app').classList.add('is-3d');
